@@ -1,0 +1,14 @@
+C:\aaa\semestralka\Blackjack\bin\Debug\net10.0\Blackjack.exe
+C:\aaa\semestralka\Blackjack\bin\Debug\net10.0\Blackjack.deps.json
+C:\aaa\semestralka\Blackjack\bin\Debug\net10.0\Blackjack.runtimeconfig.json
+C:\aaa\semestralka\Blackjack\bin\Debug\net10.0\Blackjack.dll
+C:\aaa\semestralka\Blackjack\bin\Debug\net10.0\Blackjack.pdb
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.AssemblyInfoInputs.cache
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.AssemblyInfo.cs
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.csproj.CoreCompileInputs.cache
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.dll
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\refint\Blackjack.dll
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.pdb
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\Blackjack.genruntimeconfig.cache
+C:\aaa\semestralka\Blackjack\obj\Debug\net10.0\ref\Blackjack.dll
