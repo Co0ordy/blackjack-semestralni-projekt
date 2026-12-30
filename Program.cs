@@ -218,7 +218,12 @@ class Blackjack
         Console.Clear();
 
         int zetony = 100; // hrac zacina se 100 zetony
-        Console.WriteLine("=== BLACKJACK ===");
+        Console.WriteLine("*************************************");
+        Console.WriteLine("************* Blackjack *************");
+        Console.WriteLine("*************************************");
+        Console.WriteLine("*************** Cordy ***************");
+        Console.WriteLine("*************************************");
+        Console.WriteLine();
         Console.WriteLine("Zacinas se 100 zetony. Cil: co nejbliz k 21, nepresahnout.");
         Console.WriteLine("Krupier tahne do 17. Blackjack plati 3:2.");
         Console.WriteLine("Split: par rozdelis na dve ruce. Double down:");
