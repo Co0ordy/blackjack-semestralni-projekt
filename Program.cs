@@ -204,6 +204,45 @@ class Blackjack
         return celkem;
     }
 
+    // Zobrazi pravidla hry pres celou obrazovku.
+    // Vola se na zacatku hry a kdykoliv behem kola
+    // volbou 0 v menu. Po precteni se hrac vrati
+    // stiskem libovolne klavesy zpatky do hry.
+    static void ZobrazPravidla()
+    {
+        Console.Clear();
+        Console.BackgroundColor = ConsoleColor.DarkGreen;
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine("========================================");
+        Console.WriteLine("               P R A V I D L A          ");
+        Console.WriteLine("========================================");
+        Console.WriteLine();
+        Console.WriteLine("Cil: mit soucet karet co nejbliz k 21,");
+        Console.WriteLine("ale nepresahnout. Kdo presahne, prohrava.");
+        Console.WriteLine();
+        Console.WriteLine("Hodnoty karet: 2-10 podle cisla,");
+        Console.WriteLine("J, Q, K = 10, eso = 11 nebo 1.");
+        Console.WriteLine("Krupier tahne karty, dokud nema aspon 17.");
+        Console.WriteLine("Blackjack (21 ze dvou karet) plati 3:2.");
+        Console.WriteLine();
+        Console.WriteLine("Volby v menu:");
+        Console.WriteLine("1. Hit - tahnout dalsi kartu");
+        Console.WriteLine("2. Stand - stat, dalsi kartu nebrat");
+        Console.WriteLine("3. Double down - zdvojnasobit sazku");
+        Console.WriteLine("   a tahnout pouze jednu kartu");
+        Console.WriteLine("4. Split - par rozdelit na dve ruce,");
+        Console.WriteLine("   kazda s vlastni sazkou");
+        Console.WriteLine("0. Pravidla - tahle obrazovka");
+        Console.WriteLine();
+        Console.WriteLine("Pocatecni vklad si volis sam,");
+        Console.WriteLine("od 1 do 1000000 zetonu.");
+        Console.WriteLine("Po kazdem kole: cislo = dalsi kolo,");
+        Console.WriteLine("pismeno = konec hry.");
+        Console.WriteLine();
+        Console.Write("Stiskni libovolnou klavesu pro navrat do hry...");
+        Console.ReadKey();
+    }
+
     // Hlavni metoda programu, tady hra zacina.
     static void Main()
     {
@@ -230,10 +269,21 @@ class Blackjack
         Console.WriteLine("*************** Cordy ***************");
         Console.WriteLine("*************************************");
         Console.WriteLine();
-        Console.WriteLine("Cil: co nejbliz k 21, nepresahnout.");
-        Console.WriteLine("Krupier tahne do 17. Blackjack plati 3:2.");
-        Console.WriteLine("Split: par rozdelis na dve ruce. Double down:");
-        Console.WriteLine("zdvojnasobis sazku a tahnes prave jednu kartu.");
+        // Pravidla se ukazi hned na zacatku hry,
+        // behem kola si je hrac muze znovu otevrit
+        // volbou 0 v menu.
+        ZobrazPravidla();
+        Console.Clear();
+        Console.BackgroundColor = ConsoleColor.DarkGreen;
+        Console.ForegroundColor = ConsoleColor.White;
+
+        // Po navratu z pravidel znovu vykreslime
+        // hvezdickovy ramecek s nazvem hry.
+        Console.WriteLine("*************************************");
+        Console.WriteLine("************* Blackjack *************");
+        Console.WriteLine("*************************************");
+        Console.WriteLine("*************** Cordy ***************");
+        Console.WriteLine("*************************************");
         Console.WriteLine();
 
         // --- Pocatecni vklad ---
@@ -331,10 +381,18 @@ class Blackjack
                         Console.WriteLine("3. Double down (dvojnasobna sazka, jedna karta)");
                     if (muzeSplit)
                         Console.WriteLine("4. Split (rozdelit par na dve ruce)");
+                    Console.WriteLine("0. Pravidla");
                     Console.Write("Volba: ");
                     string volba = Console.ReadLine();
 
-                    if (volba == "1")
+                    if (volba == "0")
+                    {
+                        // Pravidla: zobrazi se a po stisku
+                        // klavesy se hrac vrati do menu,
+                        // rozehrana ruka se nemeni.
+                        ZobrazPravidla();
+                    }
+                    else if (volba == "1")
                     {
                         // Hit: tahneme dalsi kartu.
                         ruce[i].Add(Tahni());
