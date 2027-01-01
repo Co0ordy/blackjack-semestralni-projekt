@@ -217,7 +217,7 @@ class Blackjack
         Console.ForegroundColor = ConsoleColor.White;
         Console.Clear();
 
-        int zetony = 100; // hrac zacina se 100 zetony
+        int zetony = 0; // pocatecni vklad si hrac zvoli sam nize
 
         // Statistiky cele hry: pocitaji se jednotlive ruce,
         // takze po splitu se kazda ruka zapocita zvlast.
@@ -230,10 +230,34 @@ class Blackjack
         Console.WriteLine("*************** Cordy ***************");
         Console.WriteLine("*************************************");
         Console.WriteLine();
-        Console.WriteLine("Zacinas se 100 zetony. Cil: co nejbliz k 21, nepresahnout.");
+        Console.WriteLine("Cil: co nejbliz k 21, nepresahnout.");
         Console.WriteLine("Krupier tahne do 17. Blackjack plati 3:2.");
         Console.WriteLine("Split: par rozdelis na dve ruce. Double down:");
         Console.WriteLine("zdvojnasobis sazku a tahnes prave jednu kartu.");
+        Console.WriteLine();
+
+        // --- Pocatecni vklad ---
+        // Hrac si sam zvoli, s kolika zetony zacne.
+        // Limit vkladu je 1 000 000 zetonu. TryParse zajisti,
+        // ze program nespadne, kdyz hrac napise pismena.
+        while (zetony < 1 || zetony > 1000000)
+        {
+            Console.Write("S kolika zetony chces zacit? (1 az 1000000): ");
+            if (!int.TryParse(Console.ReadLine(), out zetony))
+            {
+                Console.WriteLine("To neni cislo. Zadej vklad od 1 do 1000000.");
+                zetony = 0; // neplatny vstup, zeptame se znovu
+            }
+            else if (zetony > 1000000)
+            {
+                Console.WriteLine("Prepalil jsi limit! Maximalni vklad je 1000000 zetonu.");
+            }
+            else if (zetony < 1)
+            {
+                Console.WriteLine("Vklad musi byt aspon 1 zeton.");
+            }
+        }
+        Console.WriteLine("Zacinas s " + zetony + " zetony. Hodne stesti!");
         Console.WriteLine();
 
         // Hlavni cyklus hry: jedno opakovani = jedno kolo.
@@ -251,7 +275,20 @@ class Blackjack
             {
                 Console.Write("Zetony: " + zetony + ". Kolik sazis? ");
                 if (!int.TryParse(Console.ReadLine(), out sazka))
+                {
+                    Console.WriteLine("To neni cislo. Zadej sazku od 1 do " + zetony + ".");
                     sazka = 0; // neplatny vstup, zeptame se znovu
+                }
+                else if (sazka > zetony)
+                {
+                    // Hrac vsadil vic, nez ma zetonu.
+                    Console.WriteLine("Prepalil jsi limit! Mas jen " + zetony
+                        + " zetonu, vic vsadit nemuzes.");
+                }
+                else if (sazka < 1)
+                {
+                    Console.WriteLine("Sazka musi byt aspon 1 zeton.");
+                }
             }
 
             // --- Rozdani karet ---
