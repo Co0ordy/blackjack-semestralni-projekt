@@ -218,6 +218,12 @@ class Blackjack
         Console.Clear();
 
         int zetony = 100; // hrac zacina se 100 zetony
+
+        // Statistiky cele hry: pocitaji se jednotlive ruce,
+        // takze po splitu se kazda ruka zapocita zvlast.
+        int vyhry = 0;   // pocet vyhranych rukou
+        int prohry = 0;  // pocet prohranych rukou
+        int remizy = 0;  // pocet remiz
         Console.WriteLine("*************************************");
         Console.WriteLine("************* Blackjack *************");
         Console.WriteLine("*************************************");
@@ -355,6 +361,7 @@ class Blackjack
                     // Presahnuti 21 znamena okamzitou prohru.
                     Console.WriteLine("presahl jsi 21, prohravas " + sazky[i] + ".");
                     zetony -= sazky[i];
+                    prohry++; // statistiky: prohrana ruka
                 }
                 else if (soucetHrace == 21 && ruce[i].Count == 2
                     && ruce.Count == 1
@@ -365,27 +372,34 @@ class Blackjack
                     int vyhra = sazky[i] * 3 / 2;
                     Console.WriteLine("BLACKJACK! Vyhravas " + vyhra + ".");
                     zetony += vyhra;
+                    vyhry++; // statistiky: vyhrana ruka
                 }
                 else if (soucetKrupiera > 21 || soucetHrace > soucetKrupiera)
                 {
                     // Krupier presahl, nebo ma hrac vyssi soucet.
                     Console.WriteLine("vyhravas " + sazky[i] + "!");
                     zetony += sazky[i];
+                    vyhry++; // statistiky: vyhrana ruka
                 }
                 else if (soucetHrace < soucetKrupiera)
                 {
                     // Krupier ma vyssi soucet.
                     Console.WriteLine("krupier vyhrava, prohravas " + sazky[i] + ".");
                     zetony -= sazky[i];
+                    prohry++; // statistiky: prohrana ruka
                 }
                 else
                 {
                     // Stejny soucet: remiza, sazka se vraci.
                     Console.WriteLine("remiza, sazka se vraci.");
+                    remizy++; // statistiky: remiza
                 }
             }
 
             Console.WriteLine("Zetony: " + zetony);
+            // Prubezne statistiky po kazdem kole.
+            Console.WriteLine("Statistiky: vyhry " + vyhry
+                + ", prohry " + prohry + ", remizy " + remizy + ".");
 
             // Nabidka dalsiho kola, pokud hraci zbyly zetony.
             if (zetony > 0)
@@ -402,6 +416,15 @@ class Blackjack
         Console.WriteLine(zetony > 0
             ? "Konec hry. Odchazis s " + zetony + " zetony."
             : "Dosly ti zetony. Konec hry.");
+
+        // Zaverecne shrnuti statistik. Uspesnost pocitame
+        // jen z rozhodnutych rukou, remizy se do ni nepocitaji.
+        int rozhodnute = vyhry + prohry;
+        Console.WriteLine("Statistiky: vyhry " + vyhry
+            + ", prohry " + prohry + ", remizy " + remizy + ".");
+        if (rozhodnute > 0)
+            Console.WriteLine("Uspesnost: "
+                + (vyhry * 100 / rozhodnute) + " % vyhranych rukou.");
 
         Console.ResetColor(); // vratime puvodni barvy terminalu
     }
