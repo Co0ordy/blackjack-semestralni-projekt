@@ -439,12 +439,16 @@ class Blackjack
                 + ", prohry " + prohry + ", remizy " + remizy + ".");
 
             // Nabidka dalsiho kola, pokud hraci zbyly zetony.
+            // Staci stisknout libovolne cislo pro pokracovani,
+            // libovolne pismeno hru ukonci. ReadKey cte jeden
+            // stisk klavesy, takze neni potreba mackat Enter
+            // ani sahat na druhy konec klavesnice pro "a".
             if (zetony > 0)
             {
-                Console.Write("Hrat dalsi kolo? (a/n): ");
-                string odpoved = Console.ReadLine();
-                hratDal = odpoved != null
-                    && odpoved.Trim().ToLower() == "a";
+                Console.Write("Hrat dalsi kolo? Cislo = ano, pismeno = konec: ");
+                ConsoleKeyInfo klavesa = Console.ReadKey();
+                Console.WriteLine();
+                hratDal = char.IsDigit(klavesa.KeyChar);
             }
         }
 
